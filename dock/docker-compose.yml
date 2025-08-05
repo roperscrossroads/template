@@ -1,0 +1,47 @@
+# AI-Optimized System Template - Service Orchestration
+# AI: Use 'just start' instead of direct docker-compose commands
+
+version: '3.8'
+
+services:
+  # Example service - customize for your needs
+  # service-a:
+  #   build:
+  #     context: ..
+  #     dockerfile: docker/Dockerfile.service
+  #   ports:
+  #     - "5001:5001"
+  #   environment:
+  #     - DATABASE_URL=postgresql://user:pass@postgres:5432/dbname
+  #   depends_on:
+  #     - postgres
+  #   volumes:
+  #     - ../data/logs:/app/logs
+
+  # Database
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: template_db
+      POSTGRES_USER: template_user
+      POSTGRES_PASSWORD: template_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../data/backups:/backups
+
+  # Cache
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:
+
+# AI Breadcrumb: Add your services here - follow the service-a pattern
+# AI: Use container service names (postgres, redis) not localhost in service configs

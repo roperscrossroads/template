@@ -1,0 +1,88 @@
+# AI-Optimized System Template - .gitignore
+# Keep temporary files and generated content out of version control
+# Optimized for clean AI development workflows
+
+# Temporary files (highly visible in root)
+/tmp/*
+!tmp/.gitkeep
+!tmp/*/.gitkeep
+!tmp/README.md
+*.tmp
+*.temp
+
+# AI-generated clutter (common patterns to avoid root pollution)
+test_*.py
+*_test.py
+temp_*.py
+scratch_*.py
+example_*.py
+debug_*.py
+quick_*.py
+demo_*.py
+try_*.py
+
+# Logs
+/dat/logs/*
+!dat/logs/.gitkeep
+*.log
+*.log.*
+
+# Environment files (never commit secrets)
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# IDEs
+.vscode/settings.local.json
+.vscode/launch.json
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+
+# Container volumes and runtime data
+/dat/backups/
+/dat/uploads/
+/dat/cache/
+
+# AI development artifacts
+.repomix/
+*.repomix.xml
+analysis_*.xml
+
+# Generated documentation
+docs/_build/
+docs/generated/
+
+# Claude settings (keep local only)
+.claude/settings.local.json
+
+# AI Breadcrumb: Use tmp/ for scratch work, test/ for tests
+# Keep root directory clean for better AI navigation

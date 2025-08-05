@@ -1,0 +1,32 @@
+# AI-Optimized System Template - Development Container
+# AI: Use this for development work - see justfile for build commands
+
+FROM python:3.11-slim
+
+# Set working directory
+WORKDIR /workspace
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    git \
+    curl \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install modern CLI tools for AI development
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+RUN pip install --no-cache-dir ruff mypy pytest
+
+# Set environment variables
+ENV PYTHONPATH=/workspace
+ENV PYTHONUNBUFFERED=1
+
+# Copy requirements first for better caching
+COPY requirements*.txt ./
+RUN pip install --no-cache-dir -r requirements.txt || echo "No requirements.txt found"
+
+# Copy source code
+COPY . .
+
+# AI Breadcrumb: This container is for development - see docker-compose.yml for services
+CMD ["bash"]

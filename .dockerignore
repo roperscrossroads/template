@@ -1,0 +1,56 @@
+# AI-Optimized System Template - Build context optimization
+.git
+.gitignore
+*.md
+*.bak
+.claude/
+htmlcov/
+
+# Temporary files and AI clutter
+tmp/
+test_*.py
+*_test.py
+temp_*.py
+scratch_*.py
+example_*.py
+debug_*.py
+
+# Test directories
+test/
+**/tests/
+**/.pytest_cache/
+
+# Build artifacts
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/node_modules/
+**/dist/
+**/build/
+**/htmlcov/
+
+# Data directories
+dat/
+**/*.db-shm
+**/*.db-wal
+**/logs/
+**/chromadb_data/
+
+# IDEs
+.vscode/
+.idea/
+
+# Framework-specific
+**/.next/
+**/out/
+
+# Database files
+*.db
+*.db*
+
+# Development directories (exclude from container builds)
+dev/tools/
+dev/notes/
+conf/
+
+# AI Breadcrumb: Keep container builds lean - exclude dev/test/data files
